@@ -4,7 +4,7 @@
 
 Canonical import root: `from scistudio.core.types import ...`
 
-Self-contained public-API reference — 10 symbols from this module's `__all__`, with signatures and docstrings inlined. Generated; do not hand-edit.
+Self-contained public-API reference — 11 symbols from this module's `__all__`, with signatures and docstrings inlined. Generated; do not hand-edit.
 
 ## `Array` — _class_
 
@@ -151,7 +151,7 @@ Example:
 
 - `get(self, slot_name: 'str') -> 'DataObject'` — `stable` · Since `0.3.1` — Return the data object stored under *slot_name*.
 - `set(self, slot_name: 'str', data: 'DataObject') -> 'None'` — `stable` · Since `0.3.1` — Store *data* under *slot_name*.
-- `slot_types(self) -> 'dict[str, type]'` — `stable` · Since `0.3.1` — Return this class's expected slot-type mapping.
+- `slot_types(self) -> 'dict[str, type | tuple[type, ...]]'` — `stable` · Since `0.3.1` — Return this class's expected slot-type mapping.
 - `slot_names(self) -> 'list[str]'` — `stable` · Since `0.3.1` — The names of the currently populated slots.
 - `with_meta(self, **changes: 'Any') -> 'Self'` — `stable` · Since `0.3.1` — Return a copy with some typed ``meta`` fields changed.
 
@@ -262,6 +262,47 @@ Example:
 - `to_numpy(self) -> 'Any'` — `stable` · Since `0.3.1` — Return the series values as a NumPy ``ndarray``.
 - `reconstruct_extra_kwargs(cls, metadata: 'dict[str, Any]') -> 'dict[str, Any]'` — `provisional` · Since `0.3.1` — Rebuild a series' constructor arguments from saved metadata.
 - `serialise_extra_metadata(cls, obj: 'DataObject') -> 'dict[str, Any]'` — `provisional` · Since `0.3.1` — Return a series' own fields for the saved metadata.
+
+## `SparseMatrix` — _class_
+
+**Stability:** `provisional` · Since `0.3.5`
+
+```python
+class SparseMatrix(DataObject)
+SparseMatrix(*, axes: 'list[str]', shape: 'tuple[int, int] | None' = None, dtype: 'Any' = None, format: 'str | None' = None, nnz: 'int | None' = None, data: 'Any' = None, **kwargs: 'Any') -> 'None'
+```
+
+A two-dimensional compressed sparse matrix (CSR or CSC) with named axes.
+
+``format="csr"`` stores the matrix row by row, so reading a range of rows
+is cheap; ``"csc"`` stores it column by column. For a cells x genes count
+matrix, CSR makes per-cell access cheap and CSC per-gene access.
+
+Pass ``data`` as a SciPy sparse matrix, a `SparseParts`, or a dense
+2-D NumPy array. The framework writes it to storage when the block
+finishes; after that, reads go through storage.
+
+Example:
+    >>> import numpy as np
+    >>> from scistudio.core.types import SparseMatrix
+    >>> m = SparseMatrix(axes=["obs", "var"], data=np.eye(3))
+    >>> m.shape, m.nnz, m.format
+    ((3, 3), 3, 'csr')
+    >>> m.to_dense().tolist()
+    [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+
+**Members**
+
+- `ndim(self) -> 'int'` — `provisional` · Since `0.3.5` — Always ``2``.
+- `density(self) -> 'float | None'` — `provisional` · Since `0.3.5` — Fraction of positions that hold a stored entry, or ``None`` when unknown.
+- `to_memory(self) -> 'SparseParts'` — `provisional` · Since `0.3.5` — Load the whole matrix and return it as `SparseParts`.
+- `to_scipy(self) -> 'Any'` — `provisional` · Since `0.3.5` — Return the matrix as a SciPy ``csr_matrix`` or ``csc_matrix``.
+- `to_dense(self, *, max_bytes: 'int | None' = 2147483648) -> 'Any'` — `provisional` · Since `0.3.5` — Return the matrix as a dense NumPy array.
+- `sel(self, **kwargs: 'slice') -> 'SparseMatrix'` — `provisional` · Since `0.3.5` — Select a sub-matrix by naming a range on one or both axes.
+- `with_meta(self, **changes: 'Any') -> 'Self'` — `provisional` · Since `0.3.5` — Return a copy with some typed ``meta`` fields changed.
+- `reconstruct_extra_kwargs(cls, metadata: 'dict[str, Any]') -> 'dict[str, Any]'` — `provisional` · Since `0.3.5` — Rebuild the constructor arguments from saved metadata.
+- `serialise_extra_metadata(cls, obj: 'DataObject') -> 'dict[str, Any]'` — `provisional` · Since `0.3.5` — Return the matrix's own fields as plain JSON.
+- `save(self, path: 'str | Path') -> 'Any'` — `provisional` · Since `0.3.5` — Persist the matrix to *path*, recording its axes in the store.
 
 ## `StorageReference` — _class_
 

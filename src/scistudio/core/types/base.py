@@ -45,10 +45,12 @@ def _get_backend(ref: StorageReference) -> Any:
     from scistudio.core.storage.arrow_backend import ArrowBackend
     from scistudio.core.storage.composite_store import CompositeStore
     from scistudio.core.storage.filesystem import FilesystemBackend
+    from scistudio.core.storage.sparse_backend import SparseZarrBackend
     from scistudio.core.storage.zarr_backend import ZarrBackend
 
     backends: dict[str, Any] = {
         "zarr": ZarrBackend(),
+        "sparse_zarr": SparseZarrBackend(),
         "arrow": ArrowBackend(),
         "filesystem": FilesystemBackend(),
         "composite": CompositeStore(),
@@ -56,6 +58,19 @@ def _get_backend(ref: StorageReference) -> Any:
     if ref.backend not in backends:
         raise ValueError(f"Unknown backend: {ref.backend}")
     return backends[ref.backend]
+
+
+@internal()
+def slot_type_name(expected: type | tuple[type, ...]) -> str:
+    """Return the display name of a ``CompositeData.expected_slots`` entry.
+
+    A single type gives its class name; a tuple of accepted types gives the
+    names joined with ``|`` in declaration order, e.g. ``"SparseMatrix|Array"``.
+    """
+    # Development references: ADR-057.
+    if isinstance(expected, tuple):
+        return "|".join(t.__name__ for t in expected)
+    return expected.__name__
 
 
 @stable(since="0.3.1")
@@ -175,7 +190,7 @@ class TypeSignature:
 
         slot_schema: dict[str, str] | None = None
         if hasattr(data_type, "expected_slots") and data_type.expected_slots:
-            slot_schema = {name: t.__name__ for name, t in data_type.expected_slots.items()}
+            slot_schema = {name: slot_type_name(t) for name, t in data_type.expected_slots.items()}
 
         # ADR-027 D1: capture required_axes for Array subclasses so port
         # checks can enforce "incoming instance must have at least

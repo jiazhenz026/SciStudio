@@ -214,3 +214,31 @@ class TestAnnDataUnsType:
         df = DataFrame(columns=["a"])
         with pytest.raises(TypeError):
             ad.set("uns", df)
+
+
+class TestTupleTypedSlots:
+    """ADR-057: an ``expected_slots`` entry may be a tuple of accepted types."""
+
+    class Matrixish(CompositeData):
+        expected_slots: ClassVar[dict[str, type | tuple[type, ...]]] = {
+            "X": (DataFrame, Array),
+            "obs": DataFrame,
+        }
+
+    def test_accepts_any_listed_type(self) -> None:
+        bundle = self.Matrixish()
+        bundle.set("X", DataFrame())
+        bundle.set("X", Array(axes=["obs", "var"]))
+        assert isinstance(bundle.get("X"), Array)
+
+    def test_rejects_other_types_naming_every_option(self) -> None:
+        with pytest.raises(TypeError, match=r"expects DataFrame\|Array, got Artifact"):
+            self.Matrixish().set("X", Artifact())
+
+    def test_slot_schema_joins_names_in_order(self) -> None:
+        from scistudio.core.types.base import TypeSignature
+
+        sig = TypeSignature.from_type(self.Matrixish)
+        assert sig.slot_schema == {"X": "DataFrame|Array", "obs": "DataFrame"}
+        assert sig.matches(TypeSignature.from_type(self.Matrixish))
+        assert self.Matrixish().slot_types()["X"] == (DataFrame, Array)

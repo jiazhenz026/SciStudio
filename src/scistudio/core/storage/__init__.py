@@ -9,6 +9,7 @@ from scistudio.core.storage.composite_store import CompositeStore
 from scistudio.core.storage.errors import StorageMissingError, StorageReferenceInvalidError
 from scistudio.core.storage.filesystem import FilesystemBackend
 from scistudio.core.storage.ref import StorageReference
+from scistudio.core.storage.sparse_backend import SparseParts, SparseZarrBackend
 from scistudio.core.storage.zarr_backend import ZarrBackend
 
 __all__ = [
@@ -16,6 +17,8 @@ __all__ = [
     "BackendRouter",
     "CompositeStore",
     "FilesystemBackend",
+    "SparseParts",
+    "SparseZarrBackend",
     "StorageBackend",
     "StorageMissingError",
     "StorageReference",

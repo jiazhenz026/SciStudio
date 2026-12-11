@@ -21,16 +21,24 @@ shape is accessed.
 | Type | What it represents | Stored as | Typical use |
 |---|---|---|---|
 | `Array` | N-dimensional numeric data with named axes | Zarr (chunked, compressed) | Images, volumes, stacks, hyperspectral cubes |
+| `SparseMatrix` | A 2D matrix that is mostly zeros (CSR or CSC), with named axes | Zarr group in AnnData's sparse encoding | Single-cell count matrices, peak-by-cell matrices, kNN graphs |
 | `Series` | One-dimensional labelled data | Arrow / Parquet | Spectra, traces, time series, calibration curves |
 | `DataFrame` | Tabular rows and named columns | Arrow / Parquet | Measurements, features, peak lists, QC tables |
 | `Text` | A small textual payload | In memory or filesystem | Notes, logs, prompts, small structured text |
 | `Artifact` | A file whose format SciStudio does not parse | Filesystem (original file preserved) | Reports, PDFs, instrument files, archives |
 | `CompositeData` | A named bundle of several data objects | One backend per slot | An omics matrix kept together with its observation and coordinate tables |
 
-These six types are the core data model. When a block hands you the value in code
+These seven types are the core data model. When a block hands you the value in code
 you read it as the natural Python form — an `Array` as a numpy array, a
-`DataFrame` or `Series` as a table, `Text` as a string — see
+`SparseMatrix` as a SciPy sparse matrix through `to_scipy()`, a `DataFrame` or
+`Series` as a table, `Text` as a string — see
 [writing-blocks.md](writing-blocks.md).
+
+`SparseMatrix` is deliberately not a kind of `Array`. A port that wants an
+`Array` rejects it, so a block written for dense data never densifies a
+matrix that would not fit in memory. A block that handles both lists both
+types on its port. Turning a sparse matrix dense is an explicit `to_dense()`
+call, which refuses results over 2 GiB unless you raise the limit.
 
 ## You connect blocks by type
 

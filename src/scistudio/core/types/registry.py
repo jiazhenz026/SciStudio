@@ -577,11 +577,13 @@ class TypeRegistry:
         from scistudio.core.types.composite import CompositeData
         from scistudio.core.types.dataframe import DataFrame
         from scistudio.core.types.series import Series
+        from scistudio.core.types.sparse import SparseMatrix
         from scistudio.core.types.text import Text
 
         builtins: list[type] = [
             DataObject,
             Array,
+            SparseMatrix,
             Series,
             DataFrame,
             Text,

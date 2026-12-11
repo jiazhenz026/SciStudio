@@ -18,7 +18,7 @@ A symbol marked **deprecated** keeps its tier and keeps working until the releas
 
 ## Canonical roots
 
-- [`scistudio.core.types`](scistudio.core.types.md) — 10 symbols
+- [`scistudio.core.types`](scistudio.core.types.md) — 11 symbols
 - [`scistudio.core.meta`](scistudio.core.meta.md) — 3 symbols
 - [`scistudio.blocks.base`](scistudio.blocks.base.md) — 13 symbols
 - [`scistudio.blocks.process`](scistudio.blocks.process.md) — 1 symbols

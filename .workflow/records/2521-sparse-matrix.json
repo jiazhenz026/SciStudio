@@ -1,0 +1,565 @@
+{
+  "base_ref": null,
+  "branch": "claude/hopeful-rubin-t86s0r",
+  "check_events": [
+    {
+      "at": "2026-12-11T08:04:44.705084Z",
+      "command": "pytest tests/architecture/ -v --no-cov",
+      "coverage_deferred_to_ci": false,
+      "covered_surface": "architecture",
+      "deferred_reason": null,
+      "exit_code": 0,
+      "input_fingerprint": "sha256:0deac04405434cdca6d65dc3c51f5b5938ddb201f6adf484ce98451ad607e155",
+      "name": "architecture_tests",
+      "parity_detail": null,
+      "parity_gap": false,
+      "pr_only": false,
+      "raw_log_ref": ".workflow/local/logs/architecture_tests.log",
+      "scope": "repo",
+      "status": "pass",
+      "summary": "clean",
+      "tool_versions": {}
+    },
+    {
+      "at": "2026-12-11T08:04:48.963508Z",
+      "command": "pre-commit run --all-files --hook-stage manual",
+      "coverage_deferred_to_ci": false,
+      "covered_surface": "hygiene",
+      "deferred_reason": null,
+      "exit_code": 0,
+      "input_fingerprint": "sha256:f758b128a156a5cae07d13248d2c2af1e66530353ec499d0b3c1f253cf095526",
+      "name": "commit_hygiene",
+      "parity_detail": null,
+      "parity_gap": false,
+      "pr_only": false,
+      "raw_log_ref": ".workflow/local/logs/commit_hygiene.log",
+      "scope": "repo",
+      "status": "pass",
+      "summary": "clean",
+      "tool_versions": {}
+    },
+    {
+      "at": "2026-12-11T08:04:50.463636Z",
+      "command": "python scripts/deferral_scan.py --check docs/audit/baselines/deferral-baseline.json",
+      "coverage_deferred_to_ci": false,
+      "covered_surface": "python_deferrals",
+      "deferred_reason": null,
+      "exit_code": 0,
+      "input_fingerprint": "sha256:102f4fec721ebfc465e7a0ebf36ba896c75f73ca64a3d872407303e84c235e40",
+      "name": "deferral_discipline",
+      "parity_detail": null,
+      "parity_gap": false,
+      "pr_only": false,
+      "raw_log_ref": ".workflow/local/logs/deferral_discipline.log",
+      "scope": "repo",
+      "status": "pass",
+      "summary": "clean",
+      "tool_versions": {}
+    },
+    {
+      "at": "2026-12-11T08:04:50.587932Z",
+      "command": "ruff format --check .",
+      "coverage_deferred_to_ci": false,
+      "covered_surface": "python_lint",
+      "deferred_reason": null,
+      "exit_code": 1,
+      "input_fingerprint": "sha256:bee0017f30f552d2df2de1173f9ac14b9aee5192ca5e5c1de574bb119512b275",
+      "name": "format_check",
+      "parity_detail": null,
+      "parity_gap": false,
+      "pr_only": false,
+      "raw_log_ref": ".workflow/local/logs/format_check.log",
+      "scope": "repo",
+      "status": "fail",
+      "summary": "exit 1",
+      "tool_versions": {
+        "ruff": "0.15.15"
+      }
+    },
+    {
+      "at": "2026-12-11T08:04:58.357160Z",
+      "command": "python -m scistudio.qa.audit.full_audit --repo-root . --format json --output .audit/full-audit.json",
+      "coverage_deferred_to_ci": false,
+      "covered_surface": "governance",
+      "deferred_reason": null,
+      "exit_code": 1,
+      "input_fingerprint": "sha256:d2016153ffe72f6d9588cf72b647d8f545261ca64eb63f312f104e3c66e7d074",
+      "name": "full_audit",
+      "parity_detail": null,
+      "parity_gap": false,
+      "pr_only": false,
+      "raw_log_ref": ".workflow/local/logs/full_audit.log",
+      "scope": "repo",
+      "status": "fail",
+      "summary": "exit 1",
+      "tool_versions": {}
+    },
+    {
+      "at": "2026-12-11T08:04:58.653523Z",
+      "command": "lint-imports",
+      "coverage_deferred_to_ci": false,
+      "covered_surface": "python_imports",
+      "deferred_reason": null,
+      "exit_code": 0,
+      "input_fingerprint": "sha256:179b1cba851dd153ae0ab07e4f5ff8b2a735cc2c3d6d4494d3c0100847360442",
+      "name": "import_contracts",
+      "parity_detail": null,
+      "parity_gap": false,
+      "pr_only": false,
+      "raw_log_ref": ".workflow/local/logs/import_contracts.log",
+      "scope": "repo",
+      "status": "pass",
+      "summary": "clean",
+      "tool_versions": {}
+    },
+    {
+      "at": "2026-12-11T08:04:58.773458Z",
+      "command": "ruff check .",
+      "coverage_deferred_to_ci": false,
+      "covered_surface": "python_lint",
+      "deferred_reason": null,
+      "exit_code": 0,
+      "input_fingerprint": "sha256:e31351abfc33f0b3c0f28bc9f2f3d59ae3bc5d4925dc1159a7f931aa932441ed",
+      "name": "lint_format",
+      "parity_detail": null,
+      "parity_gap": false,
+      "pr_only": false,
+      "raw_log_ref": ".workflow/local/logs/lint_format.log",
+      "scope": "repo",
+      "status": "pass",
+      "summary": "clean",
+      "tool_versions": {
+        "ruff": "0.15.15"
+      }
+    },
+    {
+      "at": "2026-12-11T08:04:58.773625Z",
+      "command": "python -m scistudio.qa.testing.run_python_tests --timeout=60 --timeout-method=thread --no-cov (no targets; not executed)",
+      "coverage_deferred_to_ci": true,
+      "covered_surface": "python_tests",
+      "deferred_reason": "no test target derivable from the diff",
+      "exit_code": null,
+      "input_fingerprint": "sha256:47eac75ed95c8abfde2e5868831e97df5202e82116cf9c4a1b1122e549884f6c",
+      "name": "python_tests",
+      "parity_detail": null,
+      "parity_gap": false,
+      "pr_only": false,
+      "raw_log_ref": null,
+      "scope": "diff",
+      "status": "pass",
+      "summary": "no local tests selected; full coverage deferred to CI: no test target derivable from the diff",
+      "tool_versions": {}
+    },
+    {
+      "at": "2026-12-11T08:05:08.253925Z",
+      "command": "mypy src/scistudio/ --ignore-missing-imports",
+      "coverage_deferred_to_ci": false,
+      "covered_surface": "python_types",
+      "deferred_reason": null,
+      "exit_code": 0,
+      "input_fingerprint": "sha256:e94394e48009cd8fbd5108426e57662cdd3e4d99e817a3b4494b7e53776b5c37",
+      "name": "type_check",
+      "parity_detail": null,
+      "parity_gap": false,
+      "pr_only": false,
+      "raw_log_ref": ".workflow/local/logs/type_check.log",
+      "scope": "repo",
+      "status": "pass",
+      "summary": "clean",
+      "tool_versions": {}
+    }
+  ],
+  "check_na": [],
+  "commit": null,
+  "declared_scope": {
+    "exclude": [],
+    "include": [
+      "docs/adr/ADR-057.md",
+      "src/scistudio/core/types/sparse.py",
+      "src/scistudio/core/storage/sparse_backend.py",
+      "src/scistudio/core/types/__init__.py",
+      "src/scistudio/core/types/_backend_defaults.py",
+      "src/scistudio/core/types/base.py",
+      "src/scistudio/core/types/composite.py",
+      "src/scistudio/core/types/registry.py",
+      "src/scistudio/core/storage/backend_router.py",
+      "src/scistudio/core/storage/composite_store.py",
+      "tests/core/test_sparse_matrix.py",
+      "tests/core/storage/test_sparse_backend.py",
+      "CHANGELOG.md"
+    ]
+  },
+  "directive_events": [
+    {
+      "at": "2026-12-11T07:54:00.044736Z",
+      "owner_directive": "Plan: ADR-057; core/types/sparse.py (SparseMatrix), core/storage/sparse_backend.py (SparseParts, SparseZarrBackend); register backend in _backend_defaults, base._get_backend, composite_store, backend_router extensions; registry.scan_builtins; tuple-typed expected_slots in composite.py and TypeSignature.slot_schema; tests; ADR-052 surface snapshots; generated reference; CHANGELOG; user-guide data-types. Deferred: IO formats, preview, N-D sparse, AnnData example (#2522).",
+      "reason": "plan"
+    }
+  ],
+  "docs_events": [
+    {
+      "at": "2026-12-11T07:54:00.044773Z",
+      "class": null,
+      "kind": "path",
+      "path": "docs/adr/ADR-057.md",
+      "rationale": null,
+      "verified_in_diff": null
+    },
+    {
+      "at": "2026-12-11T07:54:00.044779Z",
+      "class": null,
+      "kind": "path",
+      "path": "CHANGELOG.md",
+      "rationale": null,
+      "verified_in_diff": null
+    },
+    {
+      "at": "2026-12-11T07:54:00.044781Z",
+      "class": null,
+      "kind": "path",
+      "path": "src/scistudio/_user_guide/data-types.md",
+      "rationale": null,
+      "verified_in_diff": null
+    },
+    {
+      "at": "2026-12-11T07:54:00.045209Z",
+      "class": "spec",
+      "kind": "na",
+      "path": null,
+      "rationale": "ADR-057 carries the full contract for a single new type and backend; no separate implementation spec needed",
+      "verified_in_diff": null
+    },
+    {
+      "at": "2026-12-11T08:03:42.376850Z",
+      "class": null,
+      "kind": "path",
+      "path": "docs/user/reference/scistudio.core.types.md",
+      "rationale": null,
+      "verified_in_diff": null
+    },
+    {
+      "at": "2026-12-11T08:03:42.376853Z",
+      "class": null,
+      "kind": "path",
+      "path": "src/scistudio/_user_guide/api-reference/scistudio.core.types.md",
+      "rationale": null,
+      "verified_in_diff": null
+    }
+  ],
+  "governance_touch": false,
+  "guard_events": [
+    {
+      "at": "2026-12-11T08:05:08.257860Z",
+      "findings": [],
+      "guard": "agent_docs_guard",
+      "status": "pass"
+    },
+    {
+      "at": "2026-12-11T08:05:08.259391Z",
+      "findings": [],
+      "guard": "architecture_doc_guard",
+      "status": "pass"
+    },
+    {
+      "at": "2026-12-11T08:05:08.260854Z",
+      "findings": [],
+      "guard": "core_change_guard",
+      "status": "pass"
+    },
+    {
+      "at": "2026-12-11T08:05:08.262238Z",
+      "findings": [],
+      "guard": "docs_landing",
+      "status": "pass"
+    },
+    {
+      "at": "2026-12-11T08:05:08.263609Z",
+      "findings": [],
+      "guard": "human_bypass_guard",
+      "status": "pass"
+    },
+    {
+      "at": "2026-12-11T08:05:08.264942Z",
+      "findings": [],
+      "guard": "issue_link",
+      "status": "pass"
+    },
+    {
+      "at": "2026-12-11T08:05:08.266369Z",
+      "findings": [],
+      "guard": "mod_guard",
+      "status": "pass"
+    },
+    {
+      "at": "2026-12-11T08:05:08.267774Z",
+      "findings": [],
+      "guard": "persona_policy",
+      "status": "pass"
+    },
+    {
+      "at": "2026-12-11T08:05:08.269049Z",
+      "findings": [],
+      "guard": "pr_merge_guard",
+      "status": "pass"
+    },
+    {
+      "at": "2026-12-11T08:05:08.270372Z",
+      "findings": [],
+      "guard": "sentrux_gate",
+      "status": "pass"
+    },
+    {
+      "at": "2026-12-11T08:05:08.271790Z",
+      "findings": [],
+      "guard": "test_engineer_scope_guard",
+      "status": "pass"
+    },
+    {
+      "at": "2026-12-11T08:05:08.273167Z",
+      "findings": [],
+      "guard": "weakened_ci_check",
+      "status": "pass"
+    }
+  ],
+  "issues": [
+    {
+      "close_in_pr": true,
+      "followup_rationale": null,
+      "number": 2521,
+      "url": null
+    }
+  ],
+  "observed_admin_labels": [],
+  "observed_diff": {
+    "base": "origin/main",
+    "base_sha": "0ea7933",
+    "changed_files": [],
+    "diff_fingerprint": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "head": "HEAD",
+    "head_sha": "0ea7933",
+    "surfaces": {
+      "docs": 0,
+      "frontend": 0,
+      "governance": 0,
+      "governed_docs": 0,
+      "implementation": 0,
+      "packaging": 0,
+      "protected_agent_docs": 0,
+      "protected_architecture": 0,
+      "protected_core": 0,
+      "sentrux": 0,
+      "test": 0,
+      "workflow_ci": 0
+    }
+  },
+  "owner_directive": "Add sparse matrix support for omics: a core SparseMatrix base type (sibling of Array, not subclass), a sparse storage backend, CompositeData expected_slots accepting a tuple of types; write a simple ADR, plan, implement, and open a PR.",
+  "persona": "implementer",
+  "pull_request": null,
+  "reconcile_events": [
+    {
+      "at": "2026-12-11T08:05:08.273216Z",
+      "diff_fingerprint": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "local",
+      "result": "fail",
+      "tier": 1,
+      "unsatisfied": [
+        "checks.format_check",
+        "checks.full_audit"
+      ]
+    }
+  ],
+  "record_id": "2521-sparse-matrix",
+  "requested_admin_labels": [
+    {
+      "actor_permission": null,
+      "applied_at": null,
+      "applied_by": null,
+      "name": "admin-approved:core-change"
+    }
+  ],
+  "required_obligations": {
+    "admin_labels": [],
+    "checks": [
+      "architecture_tests",
+      "commit_hygiene",
+      "deferral_discipline",
+      "format_check",
+      "full_audit",
+      "import_contracts",
+      "lint_format",
+      "python_tests",
+      "type_check"
+    ],
+    "docs": [],
+    "guards": [
+      "agent_docs_guard",
+      "architecture_doc_guard",
+      "core_change_guard",
+      "docs_landing",
+      "human_bypass_guard",
+      "issue_link",
+      "mod_guard",
+      "persona_policy",
+      "pr_merge_guard",
+      "sentrux_gate",
+      "test_engineer_scope_guard",
+      "weakened_ci_check"
+    ],
+    "tests": []
+  },
+  "runtime": "claude-code",
+  "schema_version": 2,
+  "scope_events": [
+    {
+      "action": "add-include",
+      "at": "2026-12-11T07:54:00.044752Z",
+      "pattern": "tests/core/test_composite_tuple_slots.py",
+      "reason": "plan"
+    },
+    {
+      "action": "add-include",
+      "at": "2026-12-11T07:54:00.044758Z",
+      "pattern": "tests/adr052_contract/expected_surface.json",
+      "reason": "plan"
+    },
+    {
+      "action": "add-include",
+      "at": "2026-12-11T07:54:00.044760Z",
+      "pattern": "tests/api/public_surface.snapshot.json",
+      "reason": "plan"
+    },
+    {
+      "action": "add-include",
+      "at": "2026-12-11T07:54:00.044762Z",
+      "pattern": "docs/user/reference/**",
+      "reason": "plan"
+    },
+    {
+      "action": "add-include",
+      "at": "2026-12-11T07:54:00.044764Z",
+      "pattern": "src/scistudio/_user_guide/api-reference/**",
+      "reason": "plan"
+    },
+    {
+      "action": "add-include",
+      "at": "2026-12-11T07:54:00.044765Z",
+      "pattern": "src/scistudio/_user_guide/data-types.md",
+      "reason": "plan"
+    },
+    {
+      "action": "add-include",
+      "at": "2026-12-11T08:03:18.354947Z",
+      "pattern": "tests/core/test_sparse_backend.py",
+      "reason": "Tests live flat under tests/core (no tests/core/storage dir); existing registry-count, public-surface and stability tests must reflect the new public SparseMatrix symbol (spec adr-052 \u00a72.3 allows a later Since); storage package exports the new backend."
+    },
+    {
+      "action": "add-include",
+      "at": "2026-12-11T08:03:18.354960Z",
+      "pattern": "tests/core/test_composite.py",
+      "reason": "Tests live flat under tests/core (no tests/core/storage dir); existing registry-count, public-surface and stability tests must reflect the new public SparseMatrix symbol (spec adr-052 \u00a72.3 allows a later Since); storage package exports the new backend."
+    },
+    {
+      "action": "add-include",
+      "at": "2026-12-11T08:03:18.354962Z",
+      "pattern": "tests/core/test_types.py",
+      "reason": "Tests live flat under tests/core (no tests/core/storage dir); existing registry-count, public-surface and stability tests must reflect the new public SparseMatrix symbol (spec adr-052 \u00a72.3 allows a later Since); storage package exports the new backend."
+    },
+    {
+      "action": "add-include",
+      "at": "2026-12-11T08:03:18.354964Z",
+      "pattern": "tests/api/test_stability_decorators.py",
+      "reason": "Tests live flat under tests/core (no tests/core/storage dir); existing registry-count, public-surface and stability tests must reflect the new public SparseMatrix symbol (spec adr-052 \u00a72.3 allows a later Since); storage package exports the new backend."
+    },
+    {
+      "action": "add-include",
+      "at": "2026-12-11T08:03:18.354966Z",
+      "pattern": "src/scistudio/core/storage/__init__.py",
+      "reason": "Tests live flat under tests/core (no tests/core/storage dir); existing registry-count, public-surface and stability tests must reflect the new public SparseMatrix symbol (spec adr-052 \u00a72.3 allows a later Since); storage package exports the new backend."
+    },
+    {
+      "action": "remove-include",
+      "at": "2026-12-11T08:03:18.354997Z",
+      "pattern": "tests/core/storage/test_sparse_backend.py",
+      "reason": "Tests live flat under tests/core (no tests/core/storage dir); existing registry-count, public-surface and stability tests must reflect the new public SparseMatrix symbol (spec adr-052 \u00a72.3 allows a later Since); storage package exports the new backend."
+    },
+    {
+      "action": "remove-include",
+      "at": "2026-12-11T08:03:18.355000Z",
+      "pattern": "tests/core/test_composite_tuple_slots.py",
+      "reason": "Tests live flat under tests/core (no tests/core/storage dir); existing registry-count, public-surface and stability tests must reflect the new public SparseMatrix symbol (spec adr-052 \u00a72.3 allows a later Since); storage package exports the new backend."
+    },
+    {
+      "action": "add-include",
+      "at": "2026-12-11T08:03:42.376833Z",
+      "pattern": "docs/user/reference/index.md",
+      "reason": "Regenerated public API reference (generated docs) after adding SparseMatrix to core.types __all__."
+    },
+    {
+      "action": "add-include",
+      "at": "2026-12-11T08:03:42.376844Z",
+      "pattern": "src/scistudio/_user_guide/api-reference/index.md",
+      "reason": "Regenerated public API reference (generated docs) after adding SparseMatrix to core.types __all__."
+    }
+  ],
+  "session_id": "dfef153a-cb81-4c0a-9d12-c3bbb136bd97",
+  "strictness_tier": 1,
+  "task_kind": "feature",
+  "test_events": [
+    {
+      "at": "2026-12-11T07:54:00.045219Z",
+      "class": null,
+      "kind": "path",
+      "path": "tests/core/test_sparse_matrix.py",
+      "rationale": null,
+      "verified_in_diff": null
+    },
+    {
+      "at": "2026-12-11T07:54:00.045224Z",
+      "class": null,
+      "kind": "path",
+      "path": "tests/core/storage/test_sparse_backend.py",
+      "rationale": null,
+      "verified_in_diff": null
+    },
+    {
+      "at": "2026-12-11T07:54:00.045226Z",
+      "class": null,
+      "kind": "path",
+      "path": "tests/core/test_composite_tuple_slots.py",
+      "rationale": null,
+      "verified_in_diff": null
+    },
+    {
+      "at": "2026-12-11T08:03:18.355007Z",
+      "class": null,
+      "kind": "path",
+      "path": "tests/core/test_sparse_backend.py",
+      "rationale": null,
+      "verified_in_diff": null
+    },
+    {
+      "at": "2026-12-11T08:03:18.355011Z",
+      "class": null,
+      "kind": "path",
+      "path": "tests/core/test_composite.py",
+      "rationale": null,
+      "verified_in_diff": null
+    },
+    {
+      "at": "2026-12-11T08:03:18.355013Z",
+      "class": null,
+      "kind": "path",
+      "path": "tests/core/test_types.py",
+      "rationale": null,
+      "verified_in_diff": null
+    },
+    {
+      "at": "2026-12-11T08:03:18.355014Z",
+      "class": null,
+      "kind": "path",
+      "path": "tests/api/test_stability_decorators.py",
+      "rationale": null,
+      "verified_in_diff": null
+    }
+  ]
+}

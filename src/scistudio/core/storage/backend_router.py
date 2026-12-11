@@ -103,6 +103,7 @@ class BackendRouter:
 
 _BACKEND_EXTENSIONS: dict[str, str] = {
     "zarr": ".zarr",
+    "sparse_zarr": ".sparse.zarr",
     "arrow": ".parquet",
     "filesystem": ".txt",
     "composite": "",

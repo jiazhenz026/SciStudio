@@ -18,7 +18,7 @@ A handful of public constants and type-aliases (a bare `str`, a `list[...]` or `
 
 ## Canonical public roots
 
-- [`scistudio.core.types`](scistudio.core.types.md) — 10 public symbols (10 stability-marked)
+- [`scistudio.core.types`](scistudio.core.types.md) — 11 public symbols (11 stability-marked)
 - [`scistudio.core.meta`](scistudio.core.meta.md) — 3 public symbols (3 stability-marked)
 - [`scistudio.blocks.base`](scistudio.blocks.base.md) — 13 public symbols (11 stability-marked)
 - [`scistudio.blocks.process`](scistudio.blocks.process.md) — 1 public symbols (1 stability-marked)

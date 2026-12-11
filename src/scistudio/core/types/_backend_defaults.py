@@ -1,4 +1,4 @@
-"""Default ``type -> backend`` wiring for SciStudio's six core data types."""
+"""Default ``type -> backend`` wiring for SciStudio's core data types."""
 # Maintainer context (kept outside generated API documentation):
 # Default ``type -> backend`` wiring for SciStudio's six core data types.
 #
@@ -26,17 +26,19 @@ from scistudio.core.storage.arrow_backend import ArrowBackend
 from scistudio.core.storage.backend_router import BackendRouter, set_default_builder
 from scistudio.core.storage.composite_store import CompositeStore
 from scistudio.core.storage.filesystem import FilesystemBackend
+from scistudio.core.storage.sparse_backend import SparseZarrBackend
 from scistudio.core.storage.zarr_backend import ZarrBackend
 from scistudio.core.types.array import Array
 from scistudio.core.types.artifact import Artifact
 from scistudio.core.types.composite import CompositeData
 from scistudio.core.types.dataframe import DataFrame
 from scistudio.core.types.series import Series
+from scistudio.core.types.sparse import SparseMatrix
 from scistudio.core.types.text import Text
 
 
 def build_default() -> BackendRouter:
-    """Build a ``BackendRouter`` with the standard six type -> backend mappings."""
+    """Build a ``BackendRouter`` with the standard type -> backend mappings."""
     router = BackendRouter()
     zarr = ZarrBackend()
     arrow = ArrowBackend()
@@ -44,6 +46,7 @@ def build_default() -> BackendRouter:
     composite = CompositeStore()
 
     router.register(Array, "zarr", zarr)
+    router.register(SparseMatrix, "sparse_zarr", SparseZarrBackend())  # ADR-057
     router.register(Series, "arrow", arrow)
     router.register(DataFrame, "arrow", arrow)
     router.register(Text, "filesystem", fs)
