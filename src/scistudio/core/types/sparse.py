@@ -195,17 +195,30 @@ class SparseMatrix(DataObject):
         """
         import numpy as np
 
-        # Check the loaded matrix itself, not the optional shape/dtype fields:
-        # an object rebuilt from a storage reference may leave them unset.
-        parts = self.to_memory()
         if max_bytes is not None:
-            needed = math.prod(parts.shape) * np.dtype(parts.dtype).itemsize
+            shape, dtype = self._source_shape_dtype()
+            needed = math.prod(shape) * np.dtype(dtype).itemsize
             if needed > max_bytes:
                 raise ValueError(
-                    f"Densifying this {parts.shape[0]} x {parts.shape[1]} matrix needs {needed} bytes, "
+                    f"Densifying this {shape[0]} x {shape[1]} matrix needs {needed} bytes, "
                     f"more than max_bytes={max_bytes}. Work on a selection (sel) or pass max_bytes=None."
                 )
-        return parts.to_dense()
+        return self.to_memory().to_dense()
+
+    def _source_shape_dtype(self) -> tuple[tuple[int, ...], Any]:
+        """Return the shape and dtype of the data :meth:`to_memory` would load.
+
+        Uses the store's metadata, not the optional ``shape``/``dtype`` fields
+        (an object rebuilt from a storage reference may leave them unset), and
+        never reads the component arrays, so a size check can run first.
+        """
+        if self._storage_ref is not None:
+            from scistudio.core.types.base import _get_backend
+
+            meta = _get_backend(self._storage_ref).get_metadata(self._storage_ref)
+            return tuple(int(n) for n in meta["shape"]), meta["dtype"]
+        parts = self.to_memory()
+        return parts.shape, parts.dtype
 
     @provisional(since="0.3.5")
     def sel(self, **kwargs: slice) -> Self:

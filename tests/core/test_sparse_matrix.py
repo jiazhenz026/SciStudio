@@ -11,7 +11,7 @@ from pydantic import BaseModel
 
 from scistudio.blocks.base.block import Block
 from scistudio.core.storage import flush_context
-from scistudio.core.storage.sparse_backend import SparseParts, as_sparse_parts
+from scistudio.core.storage.sparse_backend import SparseParts, SparseZarrBackend, as_sparse_parts
 from scistudio.core.types import Array, CompositeData, DataObject, SparseMatrix, TypeSignature
 from scistudio.core.types.registry import TypeRegistry
 from scistudio.core.types.serialization import _reconstruct_one, _serialise_one
@@ -113,6 +113,16 @@ class TestDensify:
         assert bare.shape is None and bare.dtype is None
         with pytest.raises(ValueError, match="max_bytes"):
             bare.to_dense(max_bytes=1000)
+
+    def test_size_guard_runs_before_reading_the_store(self, output_dir: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        stored = _persisted(np.eye(100, dtype=np.float64))
+
+        def _no_read(*_args: object, **_kwargs: object) -> None:
+            raise AssertionError("component arrays were read before the size check")
+
+        monkeypatch.setattr(SparseZarrBackend, "read", _no_read)
+        with pytest.raises(ValueError, match="max_bytes"):
+            stored.to_dense(max_bytes=1000)
 
     def test_to_scipy(self) -> None:
         sp = pytest.importorskip("scipy.sparse")
