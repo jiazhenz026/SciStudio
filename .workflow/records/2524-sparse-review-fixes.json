@@ -171,9 +171,9 @@
   ],
   "check_na": [],
   "commit": {
-    "sha": "19ac2b5dba502c135becb207ca70f929a91599be",
+    "sha": "44e4f2d1cbb9d3046a347ffc4446ee8b86b30bff",
     "shas": [
-      "19ac2b5dba502c135becb207ca70f929a91599be"
+      "44e4f2d1cbb9d3046a347ffc4446ee8b86b30bff"
     ],
     "trailers": []
   },
@@ -618,6 +618,143 @@
       "findings": [],
       "guard": "weakened_ci_check",
       "status": "pass"
+    },
+    {
+      "at": "2026-12-11T18:00:28.242440Z",
+      "findings": [],
+      "guard": "agent_docs_guard",
+      "status": "pass"
+    },
+    {
+      "at": "2026-12-11T18:00:28.243708Z",
+      "findings": [],
+      "guard": "architecture_doc_guard",
+      "status": "pass"
+    },
+    {
+      "at": "2026-12-11T18:00:28.245091Z",
+      "findings": [
+        {
+          "actual": null,
+          "drift_class": null,
+          "evidence": {},
+          "expected": null,
+          "file": "src/scistudio/core/storage/sparse_backend.py",
+          "finding_class": "core_change_guard",
+          "git_evidence": null,
+          "id": "core_change_guard.missing-admin-approval",
+          "line": null,
+          "message": "protected core/runtime change requires admin-approved:core-change applied by an authorized maintainer or administrator approval",
+          "path": "src/scistudio/core/storage/sparse_backend.py",
+          "related_findings": [],
+          "remediation": null,
+          "rule_id": "core_change_guard.missing-admin-approval",
+          "severity": "warning",
+          "subject": null,
+          "suggested_fix": null,
+          "symbol": null,
+          "tool": null
+        },
+        {
+          "actual": null,
+          "drift_class": null,
+          "evidence": {},
+          "expected": null,
+          "file": "src/scistudio/core/types/sparse.py",
+          "finding_class": "core_change_guard",
+          "git_evidence": null,
+          "id": "core_change_guard.missing-admin-approval",
+          "line": null,
+          "message": "protected core/runtime change requires admin-approved:core-change applied by an authorized maintainer or administrator approval",
+          "path": "src/scistudio/core/types/sparse.py",
+          "related_findings": [],
+          "remediation": null,
+          "rule_id": "core_change_guard.missing-admin-approval",
+          "severity": "warning",
+          "subject": null,
+          "suggested_fix": null,
+          "symbol": null,
+          "tool": null
+        }
+      ],
+      "guard": "core_change_guard",
+      "status": "pass"
+    },
+    {
+      "at": "2026-12-11T18:00:28.246659Z",
+      "findings": [],
+      "guard": "docs_landing",
+      "status": "pass"
+    },
+    {
+      "at": "2026-12-11T18:00:28.247950Z",
+      "findings": [],
+      "guard": "human_bypass_guard",
+      "status": "pass"
+    },
+    {
+      "at": "2026-12-11T18:00:28.249404Z",
+      "findings": [],
+      "guard": "issue_link",
+      "status": "pass"
+    },
+    {
+      "at": "2026-12-11T18:00:28.250756Z",
+      "findings": [],
+      "guard": "mod_guard",
+      "status": "pass"
+    },
+    {
+      "at": "2026-12-11T18:00:28.252112Z",
+      "findings": [],
+      "guard": "persona_policy",
+      "status": "pass"
+    },
+    {
+      "at": "2026-12-11T18:00:28.253384Z",
+      "findings": [],
+      "guard": "pr_merge_guard",
+      "status": "pass"
+    },
+    {
+      "at": "2026-12-11T18:00:28.254710Z",
+      "findings": [
+        {
+          "actual": null,
+          "drift_class": null,
+          "evidence": {},
+          "expected": null,
+          "file": "",
+          "finding_class": "sentrux",
+          "git_evidence": null,
+          "id": "sentrux.free_tier.advisory-missing-evidence",
+          "line": null,
+          "message": "Sentrux evidence is recommended for source/workflow/architecture changes (advisory, opt-in).",
+          "path": "",
+          "related_findings": [],
+          "remediation": null,
+          "rule_id": "sentrux.free_tier.advisory-missing-evidence",
+          "severity": "info",
+          "subject": null,
+          "suggested_fix": null,
+          "symbol": null,
+          "tool": null
+        }
+      ],
+      "guard": "sentrux_gate",
+      "status": "pass"
+    },
+    {
+      "at": "2026-12-11T18:00:28.256007Z",
+      "findings": [],
+      "guard": "test_engineer_scope_guard",
+      "status": "pass"
+    },
+    {
+      "at": "2026-12-11T18:00:28.259304Z",
+      "findings": [],
+      "guard": "weakened_ci_check",
+      "status": "pass"
     }
   ],
   "issues": [
@@ -630,7 +767,7 @@
   ],
   "observed_admin_labels": [],
   "observed_diff": {
-    "base": "origin/main",
+    "base": "21ee6f4088936dec8dcca057eb68d89b59d65e04",
     "base_sha": "21ee6f4",
     "changed_files": [
       ".workflow/records/2524-sparse-review-fixes.json",
@@ -639,9 +776,9 @@
       "tests/core/test_sparse_backend.py",
       "tests/core/test_sparse_matrix.py"
     ],
-    "diff_fingerprint": "sha256:07e8db06674e6e04df97c023258f9564ebb856ee3bf26a5d305c0032436db3f4",
+    "diff_fingerprint": "sha256:0e05beba657828bfea368fe924260a32272922de16465291f9479d544f9d3755",
     "head": "HEAD",
-    "head_sha": "19ac2b5",
+    "head_sha": "44e4f2d",
     "surfaces": {
       "docs": 0,
       "frontend": 0,
@@ -664,7 +801,7 @@
     "closes": [
       2524
     ],
-    "number": null,
+    "number": 2525,
     "url": null
   },
   "reconcile_events": [
@@ -687,6 +824,14 @@
     {
       "at": "2026-12-11T18:00:13.023447Z",
       "diff_fingerprint": "sha256:07e8db06674e6e04df97c023258f9564ebb856ee3bf26a5d305c0032436db3f4",
+      "mode": "pre-pr",
+      "result": "pass",
+      "tier": 1,
+      "unsatisfied": []
+    },
+    {
+      "at": "2026-12-11T18:00:28.259328Z",
+      "diff_fingerprint": "sha256:0e05beba657828bfea368fe924260a32272922de16465291f9479d544f9d3755",
       "mode": "pre-pr",
       "result": "pass",
       "tier": 1,
