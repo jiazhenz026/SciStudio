@@ -50,6 +50,21 @@ class TestSparseParts:
         np.testing.assert_array_equal(csc.asformat("csr").to_dense(), dense)
         assert csr.asformat("csr") is csr
 
+    def test_asformat_widens_narrow_index_dtype(self) -> None:
+        # One entry in row 256 of a 300-row CSR matrix with uint8 column indices:
+        # as CSC its index is the row number 256, which uint8 cannot hold.
+        indptr = np.concatenate([np.zeros(257, dtype=np.int64), np.ones(44, dtype=np.int64)])
+        parts = SparseParts(
+            format="csr",
+            shape=(300, 2),
+            data=np.array([7.0]),
+            indices=np.array([1], dtype=np.uint8),
+            indptr=indptr,
+        )
+        csc = parts.asformat("csc")
+        assert csc.indices.tolist() == [256]
+        np.testing.assert_array_equal(csc.to_dense(), parts.to_dense())
+
     def test_duplicates_are_summed_when_densified(self) -> None:
         parts = SparseParts(
             format="csr",

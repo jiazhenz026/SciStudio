@@ -1,0 +1,92 @@
+{
+  "base_ref": null,
+  "branch": "claude/hopeful-rubin-t86s0r",
+  "check_events": [],
+  "check_na": [],
+  "commit": null,
+  "declared_scope": {
+    "exclude": [],
+    "include": [
+      "src/scistudio/core/storage/sparse_backend.py",
+      "src/scistudio/core/types/sparse.py",
+      "tests/core/test_sparse_backend.py",
+      "tests/core/test_sparse_matrix.py",
+      "CHANGELOG.md"
+    ]
+  },
+  "directive_events": [],
+  "docs_events": [
+    {
+      "at": "2026-12-11T17:58:38.152479Z",
+      "class": "adr",
+      "kind": "na",
+      "path": null,
+      "rationale": "ADR-057 contract is unchanged; these fixes make the code match it",
+      "verified_in_diff": null
+    },
+    {
+      "at": "2026-12-11T17:58:38.152497Z",
+      "class": "user-docs",
+      "kind": "na",
+      "path": null,
+      "rationale": "no user-visible behaviour change beyond correctness of the unreleased SparseMatrix type",
+      "verified_in_diff": null
+    }
+  ],
+  "governance_touch": false,
+  "guard_events": [],
+  "issues": [
+    {
+      "close_in_pr": true,
+      "followup_rationale": null,
+      "number": 2524,
+      "url": null
+    }
+  ],
+  "observed_admin_labels": [],
+  "observed_diff": null,
+  "owner_directive": "Open an issue and a PR to merge the three SparseMatrix review fixes (index wraparound in asformat, to_dense size guard, sel subclass) that missed PR #2523.",
+  "persona": "implementer",
+  "pull_request": null,
+  "reconcile_events": [],
+  "record_id": "2524-sparse-review-fixes",
+  "requested_admin_labels": [
+    {
+      "actor_permission": null,
+      "applied_at": null,
+      "applied_by": null,
+      "name": "admin-approved:core-change"
+    }
+  ],
+  "required_obligations": {
+    "admin_labels": [],
+    "checks": [],
+    "docs": [],
+    "guards": [],
+    "tests": []
+  },
+  "runtime": "claude-code",
+  "schema_version": 2,
+  "scope_events": [],
+  "session_id": "d2e94186-0ae9-4c9d-b22c-9dd76c52f25f",
+  "strictness_tier": null,
+  "task_kind": "bugfix",
+  "test_events": [
+    {
+      "at": "2026-12-11T17:58:38.152505Z",
+      "class": null,
+      "kind": "path",
+      "path": "tests/core/test_sparse_backend.py",
+      "rationale": null,
+      "verified_in_diff": null
+    },
+    {
+      "at": "2026-12-11T17:58:38.152514Z",
+      "class": null,
+      "kind": "path",
+      "path": "tests/core/test_sparse_matrix.py",
+      "rationale": null,
+      "verified_in_diff": null
+    }
+  ]
+}

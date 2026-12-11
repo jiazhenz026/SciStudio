@@ -195,17 +195,20 @@ class SparseMatrix(DataObject):
         """
         import numpy as np
 
-        if max_bytes is not None and self.shape is not None and self.dtype is not None:
-            needed = math.prod(self.shape) * np.dtype(self.dtype).itemsize
+        # Check the loaded matrix itself, not the optional shape/dtype fields:
+        # an object rebuilt from a storage reference may leave them unset.
+        parts = self.to_memory()
+        if max_bytes is not None:
+            needed = math.prod(parts.shape) * np.dtype(parts.dtype).itemsize
             if needed > max_bytes:
                 raise ValueError(
-                    f"Densifying this {self.shape[0]} x {self.shape[1]} matrix needs {needed} bytes, "
+                    f"Densifying this {parts.shape[0]} x {parts.shape[1]} matrix needs {needed} bytes, "
                     f"more than max_bytes={max_bytes}. Work on a selection (sel) or pass max_bytes=None."
                 )
-        return self.to_memory().to_dense()
+        return parts.to_dense()
 
     @provisional(since="0.3.5")
-    def sel(self, **kwargs: slice) -> SparseMatrix:
+    def sel(self, **kwargs: slice) -> Self:
         """Select a sub-matrix by naming a range on one or both axes.
 
         ``m.sel(obs=slice(0, 1000))`` keeps the first 1,000 rows. Only the
@@ -213,7 +216,7 @@ class SparseMatrix(DataObject):
         storage. Both axes are kept, so integers are not accepted: use
         ``slice(i, i + 1)`` for a single row or column.
 
-        The result is a new, persisted :class:`SparseMatrix` with derived
+        The result is a new, persisted matrix of the same class with derived
         lineage. It shares the typed ``meta`` by reference and copies ``user``.
 
         Args:
@@ -246,7 +249,9 @@ class SparseMatrix(DataObject):
         else:
             raise ValueError(f"{type(self).__name__}.sel() requires backing data.")
 
-        result = SparseMatrix(
+        # Keep the subclass, so its typed ``meta`` still matches its ``Meta``
+        # contract and survives worker reconstruction.
+        result = type(self)(
             axes=list(self.axes),
             dtype=self.dtype,
             framework=self._framework.derive(),
