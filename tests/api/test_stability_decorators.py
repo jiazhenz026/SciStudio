@@ -7,7 +7,8 @@ asserts the mechanism is correctly *applied across the real public surface*:
 
 * every symbol in every canonical root's ``__all__`` carries a readable
   ``StabilityInfo`` whose ``tier`` is ``stable`` or ``provisional`` (never
-  ``internal``) and whose ``Since`` is the ``0.3.1`` baseline (ADR-052 §2.3);
+  ``internal``) and whose ``Since`` is the ``0.3.1`` baseline or, for a symbol
+  added later, that later version (ADR-052 spec §2.3);
 * the markers remain runtime no-ops on the live surface — a decorated public
   class is still instantiable / a decorated function still callable;
 * representative per-root reads return the tier the contract assigns.
@@ -62,7 +63,14 @@ def _public_symbols(root: str) -> list[tuple[str, object]]:
 
 @pytest.mark.parametrize("root", CANONICAL_ROOTS)
 def test_every_public_symbol_carries_a_public_tier_and_baseline_since(root: str) -> None:
-    """Each ``__all__`` symbol reads back a public tier + the 0.3.1 baseline Since."""
+    """Each ``__all__`` symbol reads back a public tier and a Since no earlier than 0.3.1.
+
+    The spec (§2.3) records ``0.3.1`` for every symbol public at the freeze and
+    lets a symbol added afterwards record its own later version, as
+    ``SparseMatrix`` does (ADR-057).
+    """
+    from packaging.version import Version
+
     bad: list[str] = []
     for name, obj in _public_symbols(root):
         if (root, name) in NON_MARKABLE_PUBLIC_SYMBOLS:
@@ -76,8 +84,8 @@ def test_every_public_symbol_carries_a_public_tier_and_baseline_since(root: str)
             continue
         if info.tier not in _PUBLIC_TIERS:
             bad.append(f"{name}: tier={info.tier!r} (must be stable/provisional)")
-        if info.since != _BASELINE_SINCE:
-            bad.append(f"{name}: since={info.since!r} (baseline must be {_BASELINE_SINCE!r})")
+        if Version(info.since) < Version(_BASELINE_SINCE):
+            bad.append(f"{name}: since={info.since!r} (must not predate the {_BASELINE_SINCE!r} baseline)")
     assert not bad, f"{root} stability decoration problems (ADR-052 §5):\n  " + "\n  ".join(bad)
 
 

@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- [#2521] **A `SparseMatrix` data type for matrices that are mostly zeros.**
+  Single-cell count matrices, peak-by-cell matrices and kNN graphs can now flow
+  between blocks without being turned dense. `SparseMatrix` stores a 2D CSR or
+  CSC matrix with named axes in a Zarr group that uses AnnData's sparse
+  encoding, and reads only the rows (CSR) or columns (CSC) a block asks for
+  (`sel`, `iter_chunks`). `to_scipy()` returns a SciPy matrix; SciPy stays an
+  optional dependency. It is not a kind of `Array`, so an `Array` port rejects
+  it and nothing densifies it by accident; `to_dense()` refuses results over
+  2 GiB unless asked. A `CompositeData` slot can now accept several types, for
+  example `{"X": (SparseMatrix, Array)}`. See ADR-057. Loading and saving
+  sparse file formats and a sparse preview follow in #2522.
 - [#2396] **A new version that needs a new installer can be installed from
   inside the app.** When an update cannot be applied in place, SciStudio offers
   "Download and install" on macOS (Apple Silicon and Intel), Windows and Linux.

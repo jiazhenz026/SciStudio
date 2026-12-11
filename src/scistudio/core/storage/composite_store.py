@@ -36,10 +36,12 @@ class CompositeStore:
         """Return the appropriate backend instance for *backend_name*."""
         from scistudio.core.storage.arrow_backend import ArrowBackend
         from scistudio.core.storage.filesystem import FilesystemBackend
+        from scistudio.core.storage.sparse_backend import SparseZarrBackend
         from scistudio.core.storage.zarr_backend import ZarrBackend
 
         backends: dict[str, Any] = {
             "zarr": ZarrBackend(),
+            "sparse_zarr": SparseZarrBackend(),
             "arrow": ArrowBackend(),
             "filesystem": FilesystemBackend(),
         }
@@ -163,6 +165,9 @@ class CompositeStore:
                 if backend_name == "zarr":
                     rel = Path(slot_name) / "data.zarr"
                     slot_format: str | None = None
+                elif backend_name == "sparse_zarr":
+                    rel = Path(slot_name) / "data.sparse.zarr"
+                    slot_format = None
                 elif backend_name == "arrow":
                     rel = Path(slot_name) / "data.parquet"
                     slot_format = "parquet"

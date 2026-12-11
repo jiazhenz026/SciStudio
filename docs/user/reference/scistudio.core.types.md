@@ -4,7 +4,7 @@
 
 Canonical import root: `from scistudio.core.types import ...`
 
-Public surface — every symbol below is declared in this module's `__all__` (10 symbols). Stability tier and `Since` are read from the `scistudio.stability` decorators.
+Public surface — every symbol below is declared in this module's `__all__` (11 symbols). Stability tier and `Since` are read from the `scistudio.stability` decorators.
 
 ## `Array` — _class_
 
@@ -96,6 +96,19 @@ Public surface — every symbol below is declared in this module's `__all__` (10
       heading_level: 4
       members_order: source
       filters: ["!^_", "!^get_in_memory_data$"]
+
+## `SparseMatrix` — _class_
+
+> **Stability:** `provisional` · **Since:** `0.3.5`
+
+::: scistudio.core.types.SparseMatrix
+    options:
+      show_root_heading: false
+      show_root_toc_entry: false
+      show_source: false
+      heading_level: 4
+      members_order: source
+      filters: ["!^_"]
 
 ## `StorageReference` — _class_
 

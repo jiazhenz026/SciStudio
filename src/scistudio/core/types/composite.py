@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Any, ClassVar, Self
 
-from scistudio.core.types.base import DataObject
+from scistudio.core.types.base import DataObject, slot_type_name
 from scistudio.stability import internal, stable
 
 
@@ -34,12 +34,13 @@ class CompositeData(DataObject):
         'ok'
     """
 
-    expected_slots: ClassVar[dict[str, type]] = {}
+    expected_slots: ClassVar[dict[str, type | tuple[type, ...]]] = {}
     """Required slot layout for a subclass: slot name to expected type.
 
     Empty on plain :class:`CompositeData` (any slot is accepted). When a
     subclass fills this in, :meth:`set` rejects a value whose type does not
-    match the entry for that slot.
+    match the entry for that slot. An entry may be a tuple of types to accept
+    any of them, e.g. ``{"X": (SparseMatrix, Array)}``.
     """
 
     @stable(since="0.3.1")
@@ -104,15 +105,18 @@ class CompositeData(DataObject):
         if expected and slot_name in expected:
             expected_type = expected[slot_name]
             if not isinstance(data, expected_type):
-                raise TypeError(f"Slot '{slot_name}' expects {expected_type.__name__}, got {type(data).__name__}.")
+                raise TypeError(
+                    f"Slot '{slot_name}' expects {slot_type_name(expected_type)}, got {type(data).__name__}."
+                )
         self._slots[slot_name] = data
 
     @stable(since="0.3.1")
-    def slot_types(self) -> dict[str, type]:
+    def slot_types(self) -> dict[str, type | tuple[type, ...]]:
         """Return this class's expected slot-type mapping.
 
         Returns:
-            A copy of :attr:`expected_slots` (slot name to expected type).
+            A copy of :attr:`expected_slots` (slot name to expected type, or
+            to a tuple of accepted types).
         """
         return dict(self.expected_slots)
 

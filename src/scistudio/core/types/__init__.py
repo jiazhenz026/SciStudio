@@ -4,6 +4,7 @@ This package holds the small set of general-purpose data containers that
 blocks pass to one another:
 
 - :class:`Array` — N-dimensional arrays (images, volumes, stacks),
+- :class:`SparseMatrix` — 2D compressed sparse matrices (omics counts, graphs),
 - :class:`Series` — 1D indexed data (time series, chromatograms, spectra),
 - :class:`DataFrame` — columnar tables,
 - :class:`Text` — plain text, Markdown, or JSON,
@@ -47,6 +48,7 @@ from scistudio.core.types.collection import Collection
 from scistudio.core.types.composite import CompositeData
 from scistudio.core.types.dataframe import DataFrame
 from scistudio.core.types.series import Series
+from scistudio.core.types.sparse import SparseMatrix
 from scistudio.core.types.text import Text
 
 # ADR-052 §3.9: ``TypeRegistry`` / ``TypeSpec`` are Internal (owner
@@ -62,6 +64,7 @@ __all__ = [
     "DataFrame",
     "DataObject",
     "Series",
+    "SparseMatrix",
     "StorageReference",
     "Text",
     "TypeSignature",

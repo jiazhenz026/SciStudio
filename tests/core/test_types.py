@@ -401,8 +401,10 @@ class TestTypeRegistry:
         assert "PeakTable" not in all_t
         assert "AnnData" not in all_t
         assert "SpatialData" not in all_t
-        # Exactly the seven core base types plus DataObject.
-        assert len(all_t) == 7
+        # ADR-057 added SparseMatrix as a core base type.
+        assert "SparseMatrix" in all_t
+        # DataObject plus the seven core base types.
+        assert len(all_t) == 8
 
     def test_load_class(self) -> None:
         registry = TypeRegistry()
@@ -602,10 +604,10 @@ class TestTypeRegistryEntryPoints:
             registry.scan_all()
 
         all_t = registry.all_types()
-        # T-006 / T-007: core only registers the seven base types plus
-        # DataObject; domain subtypes live in plugins.
+        # T-006 / T-007: core only registers its base types plus DataObject;
+        # domain subtypes live in plugins. ADR-057 added SparseMatrix.
         assert "Array" in all_t
-        assert len(all_t) == 7
+        assert len(all_t) == 8
 
     def test_scan_skips_bad_entries_registers_good_ones(self) -> None:
         """Mixed valid/invalid items: good ones register, bad ones are skipped."""
