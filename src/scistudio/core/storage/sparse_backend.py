@@ -146,9 +146,16 @@ class SparseParts:
             format=format,
             shape=self.shape,
             data=self.data[order],
-            indices=major[order].astype(self.indices.dtype, copy=False),
+            # The new indices are old major positions, which can exceed the
+            # range of a narrow input index dtype (e.g. uint8 with 300 rows).
+            indices=major[order].astype(_index_dtype(n_major), copy=False),
             indptr=indptr,
         )
+
+
+def _index_dtype(size: int) -> np.dtype[Any]:
+    """Return int32 when every index below *size* fits in it, otherwise int64."""
+    return np.dtype(np.int32) if size <= np.iinfo(np.int32).max else np.dtype(np.int64)
 
 
 def as_sparse_parts(obj: Any, format: str | None = None) -> SparseParts:

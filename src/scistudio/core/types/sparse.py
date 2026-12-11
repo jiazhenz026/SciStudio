@@ -195,17 +195,33 @@ class SparseMatrix(DataObject):
         """
         import numpy as np
 
-        if max_bytes is not None and self.shape is not None and self.dtype is not None:
-            needed = math.prod(self.shape) * np.dtype(self.dtype).itemsize
+        if max_bytes is not None:
+            shape, dtype = self._source_shape_dtype()
+            needed = math.prod(shape) * np.dtype(dtype).itemsize
             if needed > max_bytes:
                 raise ValueError(
-                    f"Densifying this {self.shape[0]} x {self.shape[1]} matrix needs {needed} bytes, "
+                    f"Densifying this {shape[0]} x {shape[1]} matrix needs {needed} bytes, "
                     f"more than max_bytes={max_bytes}. Work on a selection (sel) or pass max_bytes=None."
                 )
         return self.to_memory().to_dense()
 
+    def _source_shape_dtype(self) -> tuple[tuple[int, ...], Any]:
+        """Return the shape and dtype of the data :meth:`to_memory` would load.
+
+        Uses the store's metadata, not the optional ``shape``/``dtype`` fields
+        (an object rebuilt from a storage reference may leave them unset), and
+        never reads the component arrays, so a size check can run first.
+        """
+        if self._storage_ref is not None:
+            from scistudio.core.types.base import _get_backend
+
+            meta = _get_backend(self._storage_ref).get_metadata(self._storage_ref)
+            return tuple(int(n) for n in meta["shape"]), meta["dtype"]
+        parts = self.to_memory()
+        return parts.shape, parts.dtype
+
     @provisional(since="0.3.5")
-    def sel(self, **kwargs: slice) -> SparseMatrix:
+    def sel(self, **kwargs: slice) -> Self:
         """Select a sub-matrix by naming a range on one or both axes.
 
         ``m.sel(obs=slice(0, 1000))`` keeps the first 1,000 rows. Only the
@@ -213,7 +229,7 @@ class SparseMatrix(DataObject):
         storage. Both axes are kept, so integers are not accepted: use
         ``slice(i, i + 1)`` for a single row or column.
 
-        The result is a new, persisted :class:`SparseMatrix` with derived
+        The result is a new, persisted matrix of the same class with derived
         lineage. It shares the typed ``meta`` by reference and copies ``user``.
 
         Args:
@@ -246,7 +262,9 @@ class SparseMatrix(DataObject):
         else:
             raise ValueError(f"{type(self).__name__}.sel() requires backing data.")
 
-        result = SparseMatrix(
+        # Keep the subclass, so its typed ``meta`` still matches its ``Meta``
+        # contract and survives worker reconstruction.
+        result = type(self)(
             axes=list(self.axes),
             dtype=self.dtype,
             framework=self._framework.derive(),

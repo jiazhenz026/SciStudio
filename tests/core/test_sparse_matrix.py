@@ -11,7 +11,7 @@ from pydantic import BaseModel
 
 from scistudio.blocks.base.block import Block
 from scistudio.core.storage import flush_context
-from scistudio.core.storage.sparse_backend import SparseParts, as_sparse_parts
+from scistudio.core.storage.sparse_backend import SparseParts, SparseZarrBackend, as_sparse_parts
 from scistudio.core.types import Array, CompositeData, DataObject, SparseMatrix, TypeSignature
 from scistudio.core.types.registry import TypeRegistry
 from scistudio.core.types.serialization import _reconstruct_one, _serialise_one
@@ -107,6 +107,23 @@ class TestDensify:
         assert m.to_dense(max_bytes=100 * 100 * 8).shape == (100, 100)
         assert m.to_dense(max_bytes=None).shape == (100, 100)
 
+    def test_size_guard_applies_when_shape_and_dtype_are_unset(self, output_dir: Path) -> None:
+        stored = _persisted(np.eye(100, dtype=np.float64))
+        bare = SparseMatrix(axes=["obs", "var"], storage_ref=stored.storage_ref)
+        assert bare.shape is None and bare.dtype is None
+        with pytest.raises(ValueError, match="max_bytes"):
+            bare.to_dense(max_bytes=1000)
+
+    def test_size_guard_runs_before_reading_the_store(self, output_dir: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        stored = _persisted(np.eye(100, dtype=np.float64))
+
+        def _no_read(*_args: object, **_kwargs: object) -> None:
+            raise AssertionError("component arrays were read before the size check")
+
+        monkeypatch.setattr(SparseZarrBackend, "read", _no_read)
+        with pytest.raises(ValueError, match="max_bytes"):
+            stored.to_dense(max_bytes=1000)
+
     def test_to_scipy(self) -> None:
         sp = pytest.importorskip("scipy.sparse")
         dense = _dense()
@@ -198,6 +215,18 @@ def test_with_meta_carries_matrix_fields() -> None:
     assert (changed.axes, changed.shape, changed.format, changed.nnz) == (m.axes, m.shape, m.format, m.nnz)
     with pytest.raises(ValueError, match="typed `meta`"):
         SparseMatrix(axes=["obs", "var"]).with_meta(assay="x")
+
+
+def test_sel_keeps_subclass_and_typed_meta(output_dir: Path) -> None:
+    m = _Counts(axes=["obs", "var"], data=np.eye(6), meta=_Info(assay="atac"))
+    Block._auto_flush(m)
+    sub = m.sel(obs=slice(0, 3))
+    assert type(sub) is _Counts
+    # The wire payload names the subclass, so a registered subtype is rebuilt
+    # with its Meta and the typed metadata travels with it.
+    metadata = _serialise_one(sub)["metadata"]
+    assert metadata["type_chain"] == ["DataObject", "SparseMatrix", "_Counts"]
+    assert metadata["meta"] == {"assay": "atac"}
 
 
 def test_sparse_matrix_in_composite_slot_round_trips(output_dir: Path) -> None:
